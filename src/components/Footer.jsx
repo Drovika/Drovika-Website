@@ -5,7 +5,7 @@ import { splitPath } from './LangSwitch';
 import { pick, lp } from '@/lib/i18n';
 import { Mail, MapPin, Phone, Clock } from 'lucide-react';
 import { Logo } from './BrandMark';
-import StoreButton, { WhatsAppIcon } from './StoreButton';
+import StoreButton, { WhatsAppIcon, InstagramIcon } from './StoreButton';
 import { site, waLink, telLink } from '@/config/site';
 
 const SOCIAL = [
@@ -51,6 +51,12 @@ export default function Footer() {
             <div className="ftr__stores">
               <StoreButton app="customer" dark={false} lang={lang} />
             </div>
+            {site.instagram && (
+              <a className="ftr__social" href={site.instagram} target="_blank" rel="noopener noreferrer" aria-label="Drovika on Instagram">
+                <span className="ftr__social-ic"><InstagramIcon size={20} /></span>
+                <span>Follow <b>@{site.instagram.replace(/\/$/, '').split('/').pop()}</b></span>
+              </a>
+            )}
           </div>
           <div className="ftr__col">
             <h4>{t.company}</h4>
@@ -73,6 +79,7 @@ export default function Footer() {
             <a href={telLink()}><Phone size={16} /> {site.phone}</a>
             <a href={waLink()} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={16} /> {t.wa}</a>
             <a href={`mailto:${site.email}`}><Mail size={16} /> {site.email}</a>
+            {site.instagram && <a href={site.instagram} target="_blank" rel="noopener noreferrer"><InstagramIcon size={16} /> Instagram</a>}
             <span><Clock size={16} /> {t.hours || site.hours}</span>
             <span><MapPin size={16} /> {site.address}</span>
           </div>
@@ -84,7 +91,7 @@ export default function Footer() {
             <Link href="/terms/">{t.terms}</Link>
             <Link href="/refund/">{t.refund}</Link>
             <Link href="/delete-account/">{t.del}</Link>
-            {SOCIAL.map(([k, l]) => <a key={k} href={site[k]} target="_blank" rel="noopener noreferrer">{l}</a>)}
+            {SOCIAL.filter(([k]) => k !== 'instagram').map(([k, l]) => <a key={k} href={site[k]} target="_blank" rel="noopener noreferrer">{l}</a>)}
           </nav>
         </div>
       </div>

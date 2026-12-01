@@ -57,6 +57,7 @@
   .ftr__brand > a, .ftr__brand > p { margin-left: auto; margin-right: auto; }
   .ftr__brand > a { display: inline-flex; }
   .ftr__stores { justify-content: center; }
+  .ftr__social { margin-left: auto; margin-right: auto; }
   .ftr__bottom { text-align: center; justify-content: center; }
 
   /* ── 2. Simple cards ── */

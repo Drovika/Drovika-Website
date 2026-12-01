@@ -31,7 +31,7 @@ export const site = {
   partnerApp: 'https://play.google.com/store/apps/details?id=in.drovika.partner',
 
   // Social pages — leave '' to hide
-  instagram: '',
+  instagram: 'https://www.instagram.com/drovika.official/',
   facebook: '',
   linkedin: '',
   x: '',
