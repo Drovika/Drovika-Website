@@ -8,6 +8,7 @@ import '@/styles/refine.css';
 import '@/styles/premium.css';
 import '@/styles/mobile.css';
 import Header from '@/components/Header';
+import AppBanner from '@/components/AppBanner';
 import Footer from '@/components/Footer';
 import Reveal from '@/components/Reveal';
 import { HtmlLang } from '@/components/LangSwitch';
@@ -107,6 +108,7 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <a href="#main" className="skip">Skip to content</a>
+        <AppBanner />
         <Header />
         <main id="main">{children}</main>
         <Footer />
